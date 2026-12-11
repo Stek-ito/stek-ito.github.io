@@ -72,11 +72,31 @@
     hideTimer = setTimeout(() => { bubble.hidden = true; }, 4000);
   }
 
+  // ----- Collapsible sections and quests -----
+  const allFolds = () => [...document.querySelectorAll('details')];
+
+  function setAllFolds(open) {
+    allFolds().forEach((d) => { d.open = open; });
+  }
+
+  function syncFoldButton(button) {
+    const allOpen = allFolds().every((d) => d.open);
+    button.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  }
+
+  // Open the section a nav link points to, so the jump never lands on a closed panel
+  function openTarget(hash) {
+    const target = hash && document.getElementById(hash.slice(1));
+    const fold = target && target.querySelector('details.fold');
+    if (fold) fold.open = true;
+  }
+
   // ----- Quick-read mode -----
   const KEY = 'rci-mode';
 
   function setQuick(on, button) {
     document.body.classList.toggle('quick', on);
+    if (on) setAllFolds(true); // quick read shows everything
     button.setAttribute('aria-pressed', String(on));
     button.textContent = on ? 'Game mode' : 'Quick read';
     try { localStorage.setItem(KEY, on ? 'quick' : 'game'); } catch (e) { /* storage blocked: ignore */ }
@@ -96,7 +116,21 @@
     drawAvatar(avatar);
     avatar.addEventListener('click', () => talk(bubble));
 
+    const foldBtn = document.getElementById('fold-all');
+    foldBtn.addEventListener('click', () => {
+      setAllFolds(!allFolds().every((d) => d.open));
+      syncFoldButton(foldBtn);
+    });
+    // 'toggle' does not bubble: listen in the capture phase
+    document.addEventListener('toggle', () => syncFoldButton(foldBtn), true);
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', () => openTarget(a.getAttribute('href')));
+    });
+    openTarget(location.hash);
+    window.addEventListener('beforeprint', () => setAllFolds(true));
+
     setQuick(initialMode(), modeBtn);
+    syncFoldButton(foldBtn);
     modeBtn.addEventListener('click', () => setQuick(!document.body.classList.contains('quick'), modeBtn));
   });
 })();
