@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Roberto Caselles — Backend Developer</title>
+<meta name="description" content="Roberto Caselles Iribarne, backend developer (PHP, Symfony). Portfolio presented as a role-playing character sheet, with a quick-read mode.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <span class="brand"><span class="g">&#9876; </span>RCI<span class="g">.sav</span></span>
+  <nav aria-label="Sections">
+    <a href="#stats"><span class="g">Stats</span><span class="p">Skills</span></a>
+    <a href="#quests"><span class="g">Quests</span><span class="p">Experience</span></a>
+    <a href="#achievements"><span class="g">Achievements</span><span class="p">Highlights</span></a>
+    <a href="#contact"><span class="g">Party</span><span class="p">Contact</span></a>
+  </nav>
+  <div class="actions">
+    <button id="mode" class="btn" type="button" aria-pressed="false">Quick read</button>
+    <a class="btn btn-gold" href="cv-roberto-caselles.pdf" download>Download CV (PDF)</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ CHARACTER ============ -->
+  <section class="panel hero" aria-labelledby="name">
+    <div class="portrait g-block">
+      <button id="avatar" class="avatar" type="button" aria-label="Talk to the character"></button>
+      <p id="bubble" class="bubble" role="status" aria-live="polite" hidden></p>
+      <p class="hint">click me</p>
+    </div>
+    <div class="identity">
+      <p class="kicker g">Character sheet · Player 1</p>
+      <h1 id="name">Roberto Caselles Iribarne</h1>
+      <p class="class-line"><span class="g">Class: </span>Backend Developer <span class="dot">·</span> PHP <span class="dot">·</span> Symfony</p>
+
+      <dl class="vitals">
+        <div><dt><span class="g">Level</span><span class="p">Experience</span></dt><dd><span class="g">8</span><span class="p">8+ years</span> <span class="muted g">(8+ years in software)</span></dd></div>
+        <div><dt><span class="g">Home base</span><span class="p">Location</span></dt><dd>Almería, Spain</dd></div>
+        <div><dt><span class="g">Status effect</span><span class="p">Availability</span></dt><dd><span class="status">Open to work</span></dd></div>
+        <div class="g-block"><dt>Alignment</dt><dd>Lawful Good <span class="muted">(follows OWASP)</span></dd></div>
+      </dl>
+
+      <div class="xp g-block" aria-hidden="true">
+        <div class="xp-label"><span>XP</span><span>Jul 2017 → today</span></div>
+        <div class="xp-bar"><span class="xp-fill"></span></div>
+      </div>
+
+      <p class="bio">
+        Backend developer with 8+ years of experience, the last 4+ focused on PHP and Symfony.
+        I led the backend of white-label SaaS platforms used by universities, public bodies and thousands
+        of companies, on a multi-tenant architecture (shared codebase, one database per client).
+        Since then I have built REST APIs for e-commerce and SaaS products, with payment gateways and JWT
+        authentication. Security-minded (OWASP Top 10, SonarQube). Currently expanding into Laravel,
+        Docker and AI integrations.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section id="stats" class="panel" aria-labelledby="stats-h">
+    <h2 id="stats-h"><span class="g">Stats &amp; skill tree</span><span class="p">Technical skills</span></h2>
+    <div class="tiers">
+      <div class="tier">
+        <h3><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> <span class="g">Mastered</span><span class="p">Main stack</span></h3>
+        <ul class="chips">
+          <li>PHP 8.x</li><li>Symfony</li><li>Doctrine</li><li>MySQL / MariaDB</li><li>REST APIs</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <span class="g">Solid</span><span class="p">Working knowledge</span></h3>
+        <ul class="chips">
+          <li>API Platform</li><li>Twig</li><li>Git</li><li>SonarQube</li><li>JWT auth</li><li>CI/CD</li>
+          <li>Java EE</li><li>Angular</li><li>Oracle PL/SQL</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <h3><span class="pips" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span> <span class="g">In training</span><span class="p">Learning / basic</span></h3>
+        <ul class="chips">
+          <li>Laravel</li><li>PHPUnit</li><li>Docker</li><li>AWS</li><li>Claude API</li><li>Kotlin Multiplatform</li>
+        </ul>
+      </div>
+    </div>
+    <p class="flavor g">Passive skills: multi-tenant architecture · multi-brand single codebase · public-administration integrations · Scrum.</p>
+    <p class="p">Also: multi-tenant architecture, multi-brand single codebase, public-administration integrations, Scrum, Jira, Confluence.</p>
+  </section>
+
+  <!-- ============ QUESTS ============ -->
+  <section id="quests" class="panel" aria-labelledby="quests-h">
+    <h2 id="quests-h"><span class="g">Quest log</span><span class="p">Experience</span></h2>
+
+    <h3 class="sub"><span class="g">Active quests</span><span class="p">Independent projects · 2026 – present</span></h3>
+    <div class="quests">
+      <article class="quest active">
+        <header><h4>StudyDeck</h4><span class="tag">in progress</span></header>
+        <p class="meta">Laravel 13 · PHP 8.5 · Claude API</p>
+        <p>App that turns PDFs into flashcards with the Claude API and spaced repetition. Done so far: REST API,
+          middleware, Eloquent models, relations, migrations, factories and seeders. Next: authentication,
+          queued AI generation and Docker.</p>
+        <p><a href="https://github.com/Stek-ito/studydeck" rel="noopener noreferrer">github.com/Stek-ito/studydeck</a></p>
+      </article>
+      <article class="quest active">
+        <header><h4>E-commerce REST API</h4><span class="tag">live</span></header>
+        <p class="meta">Symfony 6.4 · PHP 8.3 · Angular 15 SSR</p>
+        <p>One API serving two online stores from a single codebase (brand per deployment, 6 languages).
+          Payment gateways PayPal, Redsys (card and Bizum), Aplazame and Sequra; supplier catalogue, stock and
+          price sync commands; IMAP ticketing; JWT authentication; first PHPUnit unit tests.</p>
+      </article>
+      <article class="quest active">
+        <header><h4>Sports club management SaaS</h4><span class="tag">in progress</span></header>
+        <p class="meta">Symfony 7.4 · API Platform 3.4 · Kotlin Multiplatform</p>
+        <p>REST API for a multi-club platform: seasons, teams, players, fees and payments. Mobile client in progress.</p>
+      </article>
+    </div>
+
+    <h3 class="sub"><span class="g">Completed quests</span><span class="p">Work experience</span></h3>
+    <ol class="timeline">
+      <li class="quest">
+        <header><h4><span class="chapter g">Chapter IV · </span>Backend Developer · Taalentfy</h4><span class="when">Jan 2022 – May 2026</span></header>
+        <p class="meta">PHP · Symfony · Doctrine · MySQL · Twig · CI/CD · SonarQube</p>
+        <p class="flavor-plain">Talent-management and employability software: white-label platforms (internships, virtual job fairs,
+          career guidance, job matching) used by universities, chambers of commerce and 5,000+ companies.</p>
+        <ul>
+          <li>Backend team lead and technical contact for key clients.</li>
+          <li>Multi-tenant architecture: one shared codebase, one database per client.</li>
+          <li>Upgraded the platform across major PHP and Symfony versions.</li>
+          <li>Public-administration API integrations, XML generation and bulk data imports.</li>
+          <li>Improved the candidate–job affinity matching, search filters and MySQL queries.</li>
+          <li>Security and performance fixes driven by SonarQube rules.</li>
+          <li>Ran several virtual job fairs at the same time.</li>
+        </ul>
+      </li>
+      <li class="quest">
+        <header><h4><span class="chapter g">Chapter III · </span>Software Developer · CGI</h4><span class="when">May 2019 – Nov 2021</span></header>
+        <p class="meta">Java EE · Maven · Angular · PrimeNG · Scrum</p>
+        <ul>
+          <li>Joined as a junior and rotated through several client projects, ending up owning applications on my own:
+            analysis, development, maintenance and incident resolution.</li>
+        </ul>
+      </li>
+      <li class="quest">
+        <header><h4><span class="chapter g">Chapter II · </span>Junior Developer · Viewnext</h4><span class="when">Jul 2017 – May 2019</span></header>
+        <p class="meta">Java EE · PL/SQL · SVN</p>
+        <ul><li>Development and maintenance of Java EE applications, PL/SQL scripts and code promotion between environments.</li></ul>
+      </li>
+      <li class="quest">
+        <header><h4><span class="chapter g">Chapter I · </span>E-learning Tutor · Andalucía Compromiso Digital</h4><span class="when">Oct 2014 – Feb 2015</span></header>
+        <ul><li>Tutor of web programming courses (PHP, JavaScript, CSS) and web design with HTML.</li></ul>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section id="achievements" class="panel" aria-labelledby="ach-h">
+    <h2 id="ach-h"><span class="g">Achievements unlocked</span><span class="p">Highlights</span></h2>
+    <ul class="badges">
+      <li><span class="badge-icon" aria-hidden="true">&#9813;</span><div><b>Guild Leader</b><span>Led the backend team at Taalentfy.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9638;</span><div><b>One Codebase, Many Realms</b><span>Multi-tenant SaaS: each client with its own database, resolved by subdomain.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#8679;</span><div><b>Version Climber</b><span>Upgraded a production platform across major PHP and Symfony versions.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9878;</span><div><b>Gatekeeper</b><span>Security work guided by the OWASP Top 10 and SonarQube rules.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9673;</span><div><b>Coin Collector</b><span>Integrated five payment gateways: PayPal, Redsys, Bizum, Aplazame, Sequra.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9993;</span><div><b>Envoy</b><span>Integrations with public-administration APIs, XML and bulk imports.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9775;</span><div><b>Juggler</b><span>Several virtual job fairs running at the same time.</span></div></li>
+      <li><span class="badge-icon" aria-hidden="true">&#9876;</span><div><b>Solo Run</b><span>From junior to owning applications alone.</span></div></li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <!-- ============ TRAINING ============ -->
+    <section class="panel" aria-labelledby="edu-h">
+      <h2 id="edu-h"><span class="g">Training grounds</span><span class="p">Education</span></h2>
+      <ul class="plain">
+        <li><b>Telecommunications Engineering (Sound and Image)</b><br>Universidad de Málaga · 2009 – 2018 · coursework, not completed</li>
+        <li><b>Higher Technician in Computer Systems Administration</b><br>La Salle, Almería · 2008</li>
+      </ul>
+    </section>
+    <!-- ============ LANGUAGES ============ -->
+    <section class="panel" aria-labelledby="lang-h">
+      <h2 id="lang-h"><span class="g">Languages known</span><span class="p">Languages</span></h2>
+      <ul class="plain">
+        <li><b>Spanish</b> · native</li>
+        <li><b>English</b> · upper-intermediate (≈B2), fluent technical reading</li>
+        <li class="g-block muted">PHP and SQL · fluent. Java · a bit rusty.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="panel contact" aria-labelledby="contact-h">
+    <h2 id="contact-h"><span class="g">Recruit this character</span><span class="p">Contact</span></h2>
+    <p class="g">Looking for a backend developer for your party? Send a raven:</p>
+    <ul class="links">
+      <li><a class="btn" href="mailto:caselles.iribarne.roberto@gmail.com">Email</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/roberto-caselles-iribarne" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/Stek-ito" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="btn btn-gold" href="cv-roberto-caselles.pdf" download>Download CV (PDF)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Hand-made with HTML, CSS and plain JavaScript. No cookies, no trackers, no frameworks.</p>
+</footer>
+</body>
+</html>

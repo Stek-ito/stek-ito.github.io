@@ -1,0 +1,102 @@
+(() => {
+  'use strict';
+
+  // ----- Pixel-art avatar (20x20, original sprite drawn from his photo) -----
+  const SPRITE = [
+    '....................',
+    '.......kkkkkk.......',
+    '.....kksshhsskk.....',
+    '....kssssssssssk....',
+    '...kssssssssssssk...',
+    '...kssssssssssssk...',
+    '...ksgggsggsgggsk...',
+    '..dkgsesgssgsesgkd..',
+    '..dksgggsddsgggskd..',
+    '...ksssssddssssskr..',
+    '...kbssssssssssbk...',
+    '...kbbsbbbbbbsbbk...',
+    '...kbbbBmmmmBbbbk...',
+    '....kbbbbbbbbbbk....',
+    '.....kkbbbbbbkk.....',
+    '..kkttttkddkttttkk..',
+    '..ktttttTrrTtttttk..',
+    '..kttkLLLLLLLLkttk..',
+    '..kttkLLLyyLLLkttk..',
+    '..kkkkkkkkkkkkkkkk..',
+  ];
+  const COLORS = {
+    k: '#0a0812', s: '#e8b48f', h: '#f6d0ad', d: '#c98d68', e: '#2a1a12',
+    g: '#4a2618', b: '#5a3d2b', B: '#3f2a1d', m: '#9c4f3f', r: '#cfd3dc',
+    t: '#f2efe8', T: '#cfc8d8', L: '#3d4252', y: '#a3e635',
+  };
+
+  function drawAvatar(container) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${SPRITE[0].length} ${SPRITE.length}`);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+    SPRITE.forEach((row, y) => {
+      [...row].forEach((ch, x) => {
+        if (!COLORS[ch]) return;
+        const px = document.createElementNS(NS, 'rect');
+        px.setAttribute('x', x);
+        px.setAttribute('y', y);
+        px.setAttribute('width', 1);
+        px.setAttribute('height', 1);
+        px.setAttribute('fill', COLORS[ch]);
+        svg.appendChild(px);
+      });
+    });
+    container.appendChild(svg);
+  }
+
+  // ----- Speech bubble -----
+  const LINES = [
+    "SELECT * FROM coffee WHERE strength = 'max';",
+    'HTTP 418: I\'m a teapot. Try again after coffee.',
+    'One codebase, many databases.',
+    'Fail closed, never open. (OWASP A10:2025)',
+    'Side quest accepted: learning Laravel.',
+    'composer update... *holds breath*',
+    'Recruit me and I\'ll join your party.',
+  ];
+  let lineIndex = -1;
+  let hideTimer;
+
+  function talk(bubble) {
+    lineIndex = (lineIndex + 1) % LINES.length;
+    bubble.textContent = LINES[lineIndex]; // textContent: never parse as HTML
+    bubble.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { bubble.hidden = true; }, 4000);
+  }
+
+  // ----- Quick-read mode -----
+  const KEY = 'rci-mode';
+
+  function setQuick(on, button) {
+    document.body.classList.toggle('quick', on);
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? 'Game mode' : 'Quick read';
+    try { localStorage.setItem(KEY, on ? 'quick' : 'game'); } catch (e) { /* storage blocked: ignore */ }
+  }
+
+  function initialMode() {
+    const param = new URLSearchParams(location.search).get('mode');
+    if (param === 'quick' || param === 'game') return param === 'quick';
+    try { return localStorage.getItem(KEY) === 'quick'; } catch (e) { return false; }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const avatar = document.getElementById('avatar');
+    const bubble = document.getElementById('bubble');
+    const modeBtn = document.getElementById('mode');
+
+    drawAvatar(avatar);
+    avatar.addEventListener('click', () => talk(bubble));
+
+    setQuick(initialMode(), modeBtn);
+    modeBtn.addEventListener('click', () => setQuick(!document.body.classList.contains('quick'), modeBtn));
+  });
+})();
