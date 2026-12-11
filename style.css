@@ -254,3 +254,8 @@ summary:focus-visible { outline: 3px dashed var(--gold); outline-offset: 3px; }
 body.quick .quest > details > summary::after { content: "\25B8  Details"; }
 body.quick .quest > details[open] > summary::after { content: "\25BE  Hide"; }
 body.quick .fold > summary::after { background: #fff; border: 1px solid #9aa5b1; color: #1f2933; }
+
+/* ===== Spellbook (AI) ===== */
+.spells { margin-top: 12px; }
+.spells li { align-items: flex-start; }
+.badges code { font: .85em var(--pixel); color: var(--teal); }
