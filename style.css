@@ -259,3 +259,10 @@ body.quick .fold > summary::after { background: #fff; border: 1px solid #9aa5b1;
 .spells { margin-top: 12px; }
 .spells li { align-items: flex-start; }
 .badges code { font: .85em var(--pixel); color: var(--teal); }
+
+/* ===== Language switch and Spanish labels ===== */
+.btn.lang { min-width: 44px; text-align: center; }
+:lang(es) .quest > details > summary::after { content: "\25B8  Leer misi\00F3n"; }
+:lang(es) .quest > details[open] > summary::after { content: "\25BE  Cerrar"; }
+body.quick:lang(es) .quest > details > summary::after { content: "\25B8  Detalles"; }
+body.quick:lang(es) .quest > details[open] > summary::after { content: "\25BE  Ocultar"; }

@@ -52,15 +52,37 @@
   }
 
   // ----- Speech bubble -----
-  const LINES = [
-    "SELECT * FROM coffee WHERE strength = 'max';",
-    'HTTP 418: I\'m a teapot. Try again after coffee.',
-    'One codebase, many databases.',
-    'Fail closed, never open. (OWASP A10:2025)',
-    'Side quest accepted: learning Laravel.',
-    'composer update... *holds breath*',
-    'Recruit me and I\'ll join your party.',
-  ];
+  // ----- Texts per language (the page sets <html lang="en|es">) -----
+  const TEXTS = {
+    en: {
+      lines: [
+        "SELECT * FROM coffee WHERE strength = 'max';",
+        "HTTP 418: I'm a teapot. Try again after coffee.",
+        'One codebase, many databases.',
+        'Fail closed, never open. (OWASP A10:2025)',
+        'Side quest accepted: learning Laravel.',
+        'composer update... *holds breath*',
+        "Recruit me and I'll join your party.",
+      ],
+      collapseAll: 'Collapse all', expandAll: 'Expand all',
+      gameMode: 'Game mode', quickRead: 'Quick read',
+    },
+    es: {
+      lines: [
+        "SELECT * FROM cafe WHERE intensidad = 'max';",
+        'HTTP 418: soy una tetera. Vuelve después del café.',
+        'Un código, muchas bases de datos.',
+        'Fallar cerrado, nunca abierto. (OWASP A10:2025)',
+        'Misión secundaria aceptada: aprender Laravel.',
+        'composer update... *contiene la respiración*',
+        'Recrútame y me uno a tu grupo.',
+      ],
+      collapseAll: 'Contraer todo', expandAll: 'Expandir todo',
+      gameMode: 'Modo juego', quickRead: 'Lectura rápida',
+    },
+  };
+  const T = TEXTS[document.documentElement.lang] || TEXTS.en;
+  const LINES = T.lines;
   let lineIndex = -1;
   let hideTimer;
 
@@ -81,7 +103,7 @@
 
   function syncFoldButton(button) {
     const allOpen = allFolds().every((d) => d.open);
-    button.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    button.textContent = allOpen ? T.collapseAll : T.expandAll;
   }
 
   // Open the section a nav link points to, so the jump never lands on a closed panel
@@ -98,7 +120,7 @@
     document.body.classList.toggle('quick', on);
     if (on) setAllFolds(true); // quick read shows everything
     button.setAttribute('aria-pressed', String(on));
-    button.textContent = on ? 'Game mode' : 'Quick read';
+    button.textContent = on ? T.gameMode : T.quickRead;
     try { localStorage.setItem(KEY, on ? 'quick' : 'game'); } catch (e) { /* storage blocked: ignore */ }
   }
 
@@ -127,6 +149,9 @@
       a.addEventListener('click', () => openTarget(a.getAttribute('href')));
     });
     openTarget(location.hash);
+    document.querySelectorAll('a.lang').forEach((a) => {
+      a.addEventListener('click', () => { a.hash = location.hash; });
+    });
     window.addEventListener('beforeprint', () => setAllFolds(true));
 
     setQuick(initialMode(), modeBtn);
