@@ -101,9 +101,12 @@
     allFolds().forEach((d) => { d.open = open; });
   }
 
+  // The button follows the main sections: if any is open it collapses everything,
+  // otherwise it expands everything. So the first click always does something visible.
+  const anySectionOpen = () => [...document.querySelectorAll('details.fold')].some((d) => d.open);
+
   function syncFoldButton(button) {
-    const allOpen = allFolds().every((d) => d.open);
-    button.textContent = allOpen ? T.collapseAll : T.expandAll;
+    button.textContent = anySectionOpen() ? T.collapseAll : T.expandAll;
   }
 
   // Open the section a nav link points to, so the jump never lands on a closed panel
@@ -140,7 +143,7 @@
 
     const foldBtn = document.getElementById('fold-all');
     foldBtn.addEventListener('click', () => {
-      setAllFolds(!allFolds().every((d) => d.open));
+      setAllFolds(!anySectionOpen());
       syncFoldButton(foldBtn);
     });
     // 'toggle' does not bubble: listen in the capture phase
